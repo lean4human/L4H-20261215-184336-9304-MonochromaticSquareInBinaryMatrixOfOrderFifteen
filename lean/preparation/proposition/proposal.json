@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every 15 x 15 binary matrix",
+      "id": "matrix",
+      "lean_fragment": "∀ A : Fin 15 → Fin 15 → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at the vertices of a square",
+      "id": "corners",
+      "lean_fragment": "∃ i k j l : Fin 15",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a square with horizontal and vertical sides",
+      "id": "sides",
+      "lean_fragment": "i < k ∧ j < l ∧ k.val - i.val = l.val - j.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "four equal entries (all 0's or all 1's)",
+      "id": "equal",
+      "lean_fragment": "A i j = A i l ∧ A i j = A k j ∧ A i j = A k l",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-aed94e48b580065b0beb6350c61f2371c015b079",
+  "reading": {
+    "en": {
+      "contribution": "Every completed board of this size contains a winning square for one of the two marks. The conclusion covers even fillings that could never arise before a legal game stops.",
+      "credit": "Roland Bacher and Shalom Eliahou proved the matrix theorem. Martin Erickson cites their result in his Open Problem Garden entry on the square achievement game.",
+      "motivation": "The four corners must have the same horizontal and vertical span. The original paper also exhibits smaller boards that avoid all such squares.",
+      "statement": "For every $15\\times15$ matrix $A$ with entries in $\\{0,1\\}$, there are positive integers $i,j,t$ with $i+t\\le15$ and $j+t\\le15$ such that $A_{i,j}=A_{i,j+t}=A_{i+t,j}=A_{i+t,j+t}$.",
+      "title": "Monochromatic squares in binary matrices of order fifteen"
+    },
+    "zh": {
+      "contribution": "这个大小的棋盘一旦填满，就有一方的标记占据某个正方形的四角。定理也覆盖在游戏结束前无法通过合法落子得到的填法。",
+      "credit": "Roland Bacher 与 Shalom Eliahou 证明了这条矩阵定理。Martin Erickson 在 Open Problem Garden 的正方形占格游戏条目中引用了这一结果。",
+      "motivation": "四个角在水平和竖直方向上的跨度必须相等。原论文还给出了能够避开所有同色正方形的小棋盘。",
+      "statement": "对任意元素取自 $\\{0,1\\}$ 的 $15\\times15$ 矩阵 $A$，都存在正整数 $i,j,t$，满足 $i+t\\le15$、$j+t\\le15$ 且 $A_{i,j}=A_{i,j+t}=A_{i+t,j}=A_{i+t,j+t}$。",
+      "title": "十五阶二元矩阵中必有同色正方形"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-184336-9304-MonochromaticSquareInBinaryMatrixOfOrderFifteen",
+  "review_scope": {
+    "boundary_cases": "Strict inequalities rule out repeated corners and ensure natural subtraction is exact. The largest possible gap is fourteen and the smallest is one. The theorem includes matrices using just one symbol.",
+    "correspondence": {
+      "conclusion": "The corner at the smaller pair of indices agrees with each of the other three. Equality is transitive, so all four symbols coincide.",
+      "correspondence": "For a source witness subtract one from each row and column index to get the four finite indices. Conversely take the smaller row and column plus one and the positive common difference as the three source integers. The two larger indices are still in range by construction.",
+      "definitions": "Use false and true for zero and one. The two row indices and the two column indices determine their Cartesian product of four corners.",
+      "hypotheses": "A matrix of this shape gives a function on the two finite index types after shifting both indices down by one. Every such function is allowed, with no constraint from alternating play.",
+      "reviewer": "site-review-qWCwFTnGL1Bg-emmd8YFUPw40TywmO1ujTySH1BnPGg",
+      "scope": "The note specifies the square board of order fifteen. Theorem 4.1 of Bacher and Eliahou excludes avoiding matrices already with fourteen rows and fifteen columns. The statement here specializes the theorem to the dimensions in the note.",
+      "source_statement": "Every binary matrix of order fifteen has four equal entries at the corners of a square whose sides follow the grid axes."
+    },
+    "dependencies": "Only finite indices, order and natural number subtraction occur. No strategy, computation certificate or Ramsey theorem enters as a hypothesis.",
+    "domains": "Both indices range over the fifteen natural numbers starting at zero. The matrix is a total function of two such indices with Boolean values.",
+    "nonvacuity": "A constant matrix admits consecutive rows and columns. In a checkerboard, corners with a gap of two have the same color although consecutive rows and columns do not work.",
+    "preparer": "site-publication-aed94e48b580065b0beb6350c61f2371c015b079",
+    "reviewer": "site-review-qWCwFTnGL1Bg-emmd8YFUPw40TywmO1ujTySH1BnPGg",
+    "source_sha256": "7deccc2b074968042bc038a3321a25f566472b853794faa82d8058ee57b7f836",
+    "target_digest": "e23e7e3db6ad5bcb869057af6b430f4770e806c095c9016755c04ae0d5a91528"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roland Bacher",
+      "Shalom Eliahou"
+    ],
+    "locator": "Open Problem Garden, node 37228, Note, binary matrix theorem",
+    "path": "README.md",
+    "prior_credit": "Roland Bacher and Shalom Eliahou proved the matrix theorem. Martin Erickson cites their result in his Open Problem Garden entry on the square achievement game.",
+    "revision": "aed94e48b580065b0beb6350c61f2371c015b079",
+    "sha256": "7deccc2b074968042bc038a3321a25f566472b853794faa82d8058ee57b7f836"
+  },
+  "source_digest": "7deccc2b074968042bc038a3321a25f566472b853794faa82d8058ee57b7f836",
+  "sources": {
+    "README.md": {
+      "sha256": "7deccc2b074968042bc038a3321a25f566472b853794faa82d8058ee57b7f836"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : Fin 15 → Fin 15 → Bool,\n    ∃ i k j l : Fin 15,\n      i < k ∧ j < l ∧ k.val - i.val = l.val - j.val ∧\n      A i j = A i l ∧ A i j = A k j ∧ A i j = A k l\n",
+    "state": "preparing",
+    "target_digest": "e23e7e3db6ad5bcb869057af6b430f4770e806c095c9016755c04ae0d5a91528"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Constant matrices are included and satisfy the claim.",
+      "clause": "matrix",
+      "conclusion": "The two truth values stand for the two symbols.",
+      "definitions": "A matrix is a function of two indices with two values.",
+      "dependencies": "Uses finite index types and truth values only.",
+      "hypotheses": "No condition on the number of ones or zeros is made.",
+      "nonvacuity": "Any concrete filling of the board is an example.",
+      "quantifiers": "Universal over all matrices of order fifteen.",
+      "scope_and_credit": "The entry speaks of every binary matrix of this size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole board may serve as the square.",
+      "clause": "corners",
+      "conclusion": "The corners belong to the given matrix.",
+      "definitions": "The four corners are the common cells of these lines.",
+      "dependencies": "Uses four elements of a finite index type.",
+      "hypotheses": "All indices lie below fifteen.",
+      "nonvacuity": "A block of two by two cells is the smallest square.",
+      "quantifiers": "Two rows and two columns are found for each matrix.",
+      "scope_and_credit": "The entry calls them the vertices of a square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance ranges from one to fourteen.",
+      "clause": "sides",
+      "conclusion": "The sides are horizontal and vertical.",
+      "definitions": "The row distance equals the column distance.",
+      "dependencies": "Subtraction is safe, since the order is fixed before.",
+      "hypotheses": "Both distances are positive by the strict order.",
+      "nonvacuity": "Neighboring rows and columns have distance one.",
+      "quantifiers": "The condition is imposed on the chosen rows and columns.",
+      "scope_and_credit": "The entry excludes squares in a tilted position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Other cells inside the square are not restricted.",
+      "clause": "equal",
+      "conclusion": "All four corners carry the same entry.",
+      "definitions": "Three equations compare one corner with the others.",
+      "dependencies": "Uses equality of truth values only.",
+      "hypotheses": "The common value may be either of the two symbols.",
+      "nonvacuity": "Four equal neighboring cells satisfy the equations.",
+      "quantifiers": "Stated for the four chosen cells.",
+      "scope_and_credit": "The entry asks for all zeros or all ones.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a434e2181370f1876950efbd31310ea13eaccb5335b44eb7749dd0d02afaa35d",
+  "repository": "lean4human/L4H-20261215-184336-9304-MonochromaticSquareInBinaryMatrixOfOrderFifteen",
+  "reviewer_operation": "site-review-qWCwFTnGL1Bg-emmd8YFUPw40TywmO1ujTySH1BnPGg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The note in the entry says that every binary matrix of order fifteen contains four equal entries at the vertices of a square with horizontal and vertical sides. The target states this for all functions from pairs of indices below fifteen to two values, with two different rows and two different columns at the same distance.",
+  "source_digest": "7deccc2b074968042bc038a3321a25f566472b853794faa82d8058ee57b7f836",
+  "target_id": "proposition"
+}
