@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-184336-9304-MonochromaticSquareInBinaryMatrixOfOrderFifteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e23e7e3db6ad5bcb869057af6b430f4770e806c095c9016755c04ae0d5a91528",
+      "source": {
+        "revision": "aed94e48b580065b0beb6350c61f2371c015b079",
+        "path": "README.md",
+        "sha256": "7deccc2b074968042bc038a3321a25f566472b853794faa82d8058ee57b7f836",
+        "authors": [
+          "Roland Bacher",
+          "Shalom Eliahou"
+        ],
+        "locator": "Open Problem Garden, node 37228, Note, binary matrix theorem",
+        "prior_credit": "Roland Bacher and Shalom Eliahou proved the matrix theorem. Martin Erickson cites their result in his Open Problem Garden entry on the square achievement game."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $15\\times15$ matrix $A$ with entries in $\\{0,1\\}$, there are positive integers $i,j,t$ with $i+t\\le15$ and $j+t\\le15$ such that $A_{i,j}=A_{i,j+t}=A_{i+t,j}=A_{i+t,j+t}$.",
+          "title": "Monochromatic squares in binary matrices of order fifteen",
+          "value": "Every completed board of this size contains a winning square for one of the two marks. The conclusion covers even fillings that could never arise before a legal game stops."
+        },
+        "zh": {
+          "statement": "对任意元素取自 $\\{0,1\\}$ 的 $15\\times15$ 矩阵 $A$，都存在正整数 $i,j,t$，满足 $i+t\\le15$、$j+t\\le15$ 且 $A_{i,j}=A_{i,j+t}=A_{i+t,j}=A_{i+t,j+t}$。",
+          "title": "十五阶二元矩阵中必有同色正方形",
+          "value": "这个大小的棋盘一旦填满，就有一方的标记占据某个正方形的四角。定理也覆盖在游戏结束前无法通过合法落子得到的填法。"
+        }
+      }
+    }
+  }
 }
